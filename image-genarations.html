@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fine Art Studio | Premium Image Generation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        premium: {
+                            gold: '#D4AF37',
+                            gray: '#F8FAFC',
+                            dark: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .premium-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area.dragover {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+        }
+        
+        .generated-image {
+            transition: all 0.3s ease;
+        }
+        
+        .generated-image:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="font-sans bg-premium-gray min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-palette text-premium-gold text-2xl mr-2"></i>
+                        <span class="text-xl font-semibold text-premium-dark">AI Fine Art Studio</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-premium-dark hover:text-premium-gold transition-colors">
+                        <i class="fas fa-user-circle text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header Section -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-premium-dark mb-4">
+                Transform Your Images with AI
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Professional AI-powered image generation with studio-quality results. 
+                Choose from premium styles and create stunning artwork in seconds.
+            </p>
+        </div>
+
+        <!-- 2-Step Flow -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <!-- Step 1: Upload & Style Selection -->
+            <div class="premium-card rounded-2xl shadow-lg p-6">
+                <div class="flex items-center mb-6">
+                    <div class="w-8 h-8 bg-premium-gold rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                        1
+                    </div>
+                    <h2 class="text-2xl font-semibold text-premium-dark">Upload & Style Selection</h2>
+                </div>
+
+                <!-- Upload Area -->
+                <div class="upload-area rounded-xl p-8 text-center cursor-pointer mb-6" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-lg font-medium text-gray-700 mb-2">Drop your image here or click to browse</p>
+                    <p class="text-sm text-gray-500">PNG, JPG • Max 10MB</p>
+                    <input type="file" id="fileInput" class="hidden" accept=".png,.jpg,.jpeg">
+                </div>
+
+                <!-- Style Presets -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-premium-dark mb-4">Select Style Preset</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="style-preset border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-premium-gold transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-semibold text-premium-dark">Studio Light</h4>
+                                    <p class="text-sm text-gray-600">Clean studio-style portraits</p>
+                                </div>
+                                <i class="fas fa-check-circle text-premium-gold hidden"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="style-preset border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-premium-gold transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-semibold text-premium-dark">Creative Art</h4>
+                                    <p class="text-sm text-gray-600">Artistic illustration styles</p>
+                                </div>
+                                <i class="fas fa-check-circle text-premium-gold hidden"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="style-preset border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-premium-gold transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-semibold text-premium-dark">Ultra Realistic</h4>
+                                    <p class="text-sm text-gray-600">High-quality realistic renders</p>
+                                </div>
+                                <i class="fas fa-check-circle text-premium-gold hidden"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resolution Settings -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-premium-dark mb-4">Output Resolution</h3>
+                    <div class="flex space-x-4">
+                        <div class="resolution-option flex-1 text-center border-2 border-gray-200 rounded-xl p-3 cursor-pointer hover:border-premium-gold transition-colors">
+                            <div class="font-semibold text-premium-dark">1024×1024</div>
+                            <div class="text-sm text-gray-600">Standard</div>
+                        </div>
+                        <div class="resolution-option flex-1 text-center border-2 border-gray-200 rounded-xl p-3 cursor-pointer hover:border-premium-gold transition-colors">
+                            <div class="font-semibold text-premium-dark">2048×2048</div>
+                            <div class="text-sm text-gray-600">Maximum</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="w-full bg-premium-gold text-white py-4 rounded-xl font-semibold text-lg hover:bg-yellow-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Generate AI Art
+                </button>
+            </div>
+
+            <!-- Step 2: Preview & Download -->
+            <div class="premium-card rounded-2xl shadow-lg p-6">
+                <div class="flex items-center mb-6">
+                    <div class="w-8 h-8 bg-premium-gold rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                        2
+                    </div>
+                    <h2 class="text-2xl font-semibold text-premium-dark">Preview & Download</h2>
+                </div>
+
+                <!-- Preview Area -->
+                <div id="previewArea" class="rounded-xl border-2 border-dashed border-gray-300 p-8 text-center min-h-[400px] flex items-center justify-center">
+                    <div class="text-gray-500">
+                        <i class="fas fa-image text-4xl mb-4"></i>
+                        <p class="text-lg">Your generated image will appear here</p>
+                    </div>
+                </div>
+
+                <!-- Generated Images Grid -->
+                <div id="resultsGrid" class="grid grid-cols-2 gap-4 mt-6 hidden">
+                    <!-- Results will be populated here -->
+                </div>
+
+                <!-- Download Section -->
+                <div id="downloadSection" class="mt-6 hidden">
+                    <div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-green-800">Generation Complete!</h4>
+                                <p class="text-green-600 text-sm">Your image is ready for download</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-premium-gold text-white py-3 rounded-xl font-semibold hover:bg-yellow-600 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Download PNG
+                        </button>
+                        <button class="px-6 border border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="hidden mt-6">
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-exclamation-circle text-red-500 text-xl mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-red-800">Generation Failed</h4>
+                                <p class="text-red-600">Please try again or adjust your settings.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 bg-premium-gold text-white py-3 rounded-xl font-semibold hover:bg-yellow-600 transition-colors">
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-premium-gold rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-premium-dark mb-2">Private & Secure</h3>
+                <p class="text-gray-600">All uploads remain private to you with secure cloud storage</p>
+            </div>
+            
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-premium-gold rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-premium-dark mb-2">Fast Generation</h3>
+                <p class="text-gray-600">High-quality AI processing with quick turnaround times</p>
+            </div>
+            
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-premium-gold rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                    <i class="fas fa-expand"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-premium-dark mb-2">High Resolution</h3>
+                <p class="text-gray-600">Up to 2048×2048 resolution for crystal-clear results</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-premium-dark text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 AI Fine Art Studio. Premium AI image generation platform.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const previewArea = document.getElementById('previewArea');
+        const downloadSection = document.getElementById('downloadSection');
+        const errorMessage = document.getElementById('errorMessage');
+        const resultsGrid = document.getElementById('resultsGrid');
+        
+        // Style presets selection
+        const stylePresets = document.querySelectorAll('.style-preset');
+        const resolutionOptions = document.querySelectorAll('.resolution-option');
+        
+        let selectedStyle = null;
+        let selectedResolution = '1024×1024';
+        let uploadedFile = null;
+
+        // Upload area functionality
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelection(files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelection(e.target.files[0]);
+            }
+        });
+
+        // Style preset selection
+        stylePresets.forEach(preset => {
+            preset.addEventListener('click', () => {
+                stylePresets.forEach(p => {
+                    p.querySelector('.fa-check-circle').classList.add('hidden');
+                    p.classList.remove('border-premium-gold', 'bg-premium-gold/5');
+                });
+                
+                preset.querySelector('.fa-check-circle').classList.remove('hidden');
+                preset.classList.add('border-premium-gold', 'bg-premium-gold/5');
+                selectedStyle = preset.querySelector('h4').textContent;
+                updateGenerateButton();
+            });
+        });
+
+        // Resolution selection
+        resolutionOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                resolutionOptions.forEach(opt => {
+                    opt.classList.remove('border-premium-gold', 'bg-premium-gold/5');
+                });
+                
+                option.classList.add('border-premium-gold', 'bg-premium-gold/5');
+                selectedResolution = option.querySelector('.font-semibold').textContent;
+            });
+        });
+
+        // File handling
+        function handleFileSelection(file) {
+            if (file) {
+                // Check file type
+                if (!file.type.match('image.*')) {
+                    showError('Please select a valid image file (PNG or JPG)');
+                    return;
+                }
+                
+                // Check file size (10MB max)
+                if (file.size > 10 * 1024 * 1024) {
+                    showError('File size must be less than 10MB');
+                    return;
+                }
+                
+                uploadedFile = file;
+                
+                // Show preview
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadArea.innerHTML = `
+                        <div class="text-center">
+                            <img src="${e.target.result}" class="max-h-32 mx-auto rounded-lg mb-2">
+                            <p class="text-sm text-gray-600">${file.name}</p>
+                            <button class="text-red-500 text-sm mt-2" onclick="clearUpload()">
+                                <i class="fas fa-times mr-1"></i>Remove
+                            </button>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+                
+                updateGenerateButton();
+            }
+        }
+
+        // Clear upload
+        function clearUpload() {
+            uploadedFile = null;
+            uploadArea.innerHTML = `
+                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                <p class="text-lg font-medium text-gray-700 mb-2">Drop your image here or click to browse</p>
+                <p class="text-sm text-gray-500">PNG, JPG • Max 10MB</p>
+            `;
+            updateGenerateButton();
+        }
+
+        // Update generate button state
+        function updateGenerateButton() {
+            generateBtn.disabled = !(uploadedFile && selectedStyle);
+        }
+
+        // Show error message
+        function showError(message) {
+            errorMessage.querySelector('.text-red-600').textContent = message;
+            errorMessage.classList.remove('hidden');
+            downloadSection.classList.add('hidden');
+        }
+
+        // Generate button click
+        generateBtn.addEventListener('click', () => {
+            if (!uploadedFile || !selectedStyle) return;
+            
+            // Show loading state
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating...';
+            generateBtn.disabled = true;
+            
+            // Hide previous results/errors
+            downloadSection.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+            
+            // Simulate AI generation (replace with actual API call)
+            setTimeout(() => {
+                // For demo purposes, sometimes show success, sometimes error
+                if (Math.random() > 0.2) { // 80% success rate for demo
+                    showSuccess();
+                } else {
+                    showError('Generation failed. Please try again or adjust your settings.');
+                }
+                
+                generateBtn.innerHTML = 'Generate AI Art';
+                generateBtn.disabled = false;
+            }, 3000);
+        });
+
+        // Show success state
+        function showSuccess() {
+            // Create mock generated images
+            resultsGrid.innerHTML = '';
+            for (let i = 0; i < 4; i++) {
+                const img = document.createElement('div');
+                img.className = 'generated-image bg-gray-200 rounded-lg aspect-square flex items-center justify-center';
+                img.innerHTML = `
+                    <div class="text-center text-gray-500">
+                        <i class="fas fa-image text-2xl mb-2"></i>
+                        <p class="text-sm">Variant ${i + 1}</p>
+                    </div>
+                `;
+                resultsGrid.appendChild(img);
+            }
+            
+            resultsGrid.classList.remove('hidden');
+            downloadSection.classList.remove('hidden');
+        }
+
+        // Initialize first style preset as selected
+        if (stylePresets.length > 0) {
+            stylePresets[0].click();
+        }
+        
+        // Initialize first resolution as selected
+        if (resolutionOptions.length > 0) {
+            resolutionOptions[0].click();
+        }
+    </script>
+</body>
+</html>
